@@ -68,3 +68,27 @@ Purpose: Creates a broad SSH access rule that permits traffic from any IPv4 addr
 
 
 Check policy findings
+
+python3 azlocal.py policy
+
+<img width="1389" height="350" alt="AdobeExpressPhotos_ba5f29debc4f4f98b316f89b56cb442b_CopyEdited" src="https://github.com/user-attachments/assets/f8897121-4c94-414f-b2d9-5f98c7fa2b21" />
+
+
+Remove the insecure rule
+python3 azlocal.py nsg remove nsg-demo --priority 200
+
+<img width="1697" height="392" alt="AdobeExpressPhotos_e4aa79b8cb0546fc878bd0e0720d9c12_CopyEdited" src="https://github.com/user-attachments/assets/4b4b0c8d-38b1-47d9-851f-9ca310f524cf" />
+
+
+Recheck the security policy
+python3 azlocal.py policy
+
+<img width="1881" height="211" alt="AdobeExpressPhotos_2a00e637ac1e45bc82a117e23a9ac34b_CopyEdited" src="https://github.com/user-attachments/assets/42a8f73f-b776-4173-9af9-2820ba9a7f05" />
+
+Purpose: Checks whether the overly broad SSH exposure finding has disappeared.
+
+Security observation: The original restricted SSH rule remains in place. The simulator evaluates policy configuration; it does not modify Ubuntu's actual firewall.
+
+D. Operate a real Linux application
+
+
