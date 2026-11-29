@@ -78,6 +78,8 @@ Owner and environment tags improve accountability, identification and governance
 
 4. How would a real Azure administrator validate effective role assignments and policy compliance?
 By reviewing role assignments and inherited permissions in Azure IAM, checking Azure Policy compliance, and auditing administrative actions through Azure Activity Log.
+
+
 Governance recommendations
 1. Apply least-privilege access and require approved elevation for administrative tasks.
 2. Enforce resource tagging, protect critical resources with locks, and regularly review audit logs.
