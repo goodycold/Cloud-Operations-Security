@@ -33,10 +33,25 @@ python3 azlocal.py policy
 
 <img width="1456" height="223" alt="AdobeExpressPhotos_dc557f913cf94d02a3b0bf2f17566c64_CopyEdited" src="https://github.com/user-attachments/assets/0cbf124c-bbef-465e-92f9-761351e8f392" />
 
+B. Object upload and SHA-256 verification
+Upload operations data
+
+python3 azlocal.py blob upload sticdfalab operations-file --file samples/operations_data.txt
+
+<img width="2341" height="209" alt="AdobeExpressPhotos_9913682a62b64f1396116ae96bc0a7a1_CopyEdited" src="https://github.com/user-attachments/assets/5675af6e-aa2a-4aac-9c6f-cc36c855994f" />
+
+Verify the uploaded object
+
+python3 azlocal.py blob verify sticdfalab operations-file
+
+<img width="2275" height="199" alt="AdobeExpressPhotos_4826806642774608aed2f2a94d12e581_CopyEdited" src="https://github.com/user-attachments/assets/4c2a1e3f-cc03-4d77-92b1-840554efe52b" />
 
 
+List storage objects
+
+python3 azlocal.py blob list sticdfalab
+<img width="1867" height="261" alt="AdobeExpressPhotos_9d4aeae1f31c44fa8604a7236ac5818c_CopyEdited" src="https://github.com/user-attachments/assets/78886bba-4db6-4baa-8acd-ae454858eaf0" />
 
 
-
-
+C. Inventory backup and restoration
 
