@@ -82,6 +82,25 @@ sha256sum evidence/cloud_operations_report.json
 
 Risk Register
 
+## Risk Register
+
+| Risk ID | Asset/Process | Observed Weakness | Likelihood (1–5) | Impact (1–5) | Risk Score | Proposed Control | Owner | Evidence Reference | Residual Risk |
+|---|---|---|---:|---:|---:|---|---|---|---|
+| R-001 | Identity and Access Management | Excessive permissions could allow unauthorised resource actions. | 2 | 4 | 8 | Apply least privilege, approve role assignments and conduct regular access reviews. | IAM Administrator | Lab 01: Reader access test and VM creation denial. | Medium-low |
+| R-002 | Network Security / SSH Access | A broad SSH rule using `0.0.0.0/0` exposes SSH to all source addresses. | 3 | 4 | 12 | Restrict SSH to approved management IP ranges and review NSG rules regularly. | Network Administrator | Lab 02: NSG priority 200 rule and its removal. | Medium |
+| R-003 | Cloud Storage Configuration | Public access enabled and HTTPS-only disabled could expose stored data. | 3 | 5 | 15 | Disable public access, enforce HTTPS-only and conduct regular policy checks. | Cloud Storage Administrator | Lab 03: Storage configuration and policy checks. | Medium-low |
+| R-004 | Data Integrity and Recovery | Data may be corrupted or altered. The simulated backup does not restore actual disks or object data. | 2 | 5 | 10 | Use SHA-256 verification, secure backups and regularly test recovery procedures. | Backup and Storage Administrator | Lab 03: Blob verification and backup restoration. | Medium |
+| R-005 | VM Monitoring and Incident Response | High CPU utilisation may indicate service degradation or suspicious activity. | 3 | 3 | 9 | Configure alerts, investigate anomalies and correlate monitoring data with audit logs. | Security Operations Team | Lab 04: CPU monitoring rule, generated samples and alert evaluation. | Medium |
+
+**Risk Score = Likelihood × Impact.** Scores are suggested assessments for this exercise.
+
+## Change-Control Recommendation
+
+All infrastructure and security changes should require documented change requests, risk assessments, management approval, testing, rollback plans and audit logging.
+
+## Post-Incident Recommendation
+
+Investigate audit logs, identify the root cause, contain the incident, restore affected systems using verified backups, document lessons learned and implement preventive controls.
 
 
 
