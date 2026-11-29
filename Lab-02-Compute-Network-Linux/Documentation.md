@@ -31,6 +31,40 @@ B. Network Security Group decision testing
 
 Create nsg-demo
 
+python3 azlocal.py nsg create nsg-demo --group rg-icdfa-lab
+
+<img width="2001" height="211" alt="AdobeExpressPhotos_ed8200543eb448759d3e3bf0242f9d62_CopyEdited" src="https://github.com/user-attachments/assets/aad46600-38dd-497e-ad6b-c5fc95f92981" />
+
+Allow SSH from the private subnet
+python3 azlocal.py nsg rule nsg-demo --source 192.168.56.0/24 --port 22 --decision allow --priority 100
+
+<img width="2425" height="391" alt="AdobeExpressPhotos_4c0e6ac270d74717b4e21c44defe6b94_CopyEdited" src="https://github.com/user-attachments/assets/3129225e-80b0-44e7-9e84-9aa30b833a4d" />
+
+Test source 192.168.56.20
+python3 azlocal.py nsg test nsg-demo --source 192.168.56.20 --port 22
+
+<img width="2311" height="356" alt="AdobeExpressPhotos_069d42feeffd4d0c9cd570a209714587_CopyEdited" src="https://github.com/user-attachments/assets/379daab1-09c9-4fa7-a27e-3204353f90a2" />
 
 
+Test source 203.0.113.20
 
+python3 azlocal.py nsg test nsg-demo --source 203.0.113.20 --port 22
+
+<img width="2140" height="243" alt="AdobeExpressPhotos_17d6e91be0004770a1a66c0546a75f75_CopyEdited" src="https://github.com/user-attachments/assets/aa2b45b1-d887-49f9-aebd-90f34305d13b" />
+
+Record the results:
+Source IP       	Expected decision
+192.168.56.20   	Allowed
+203.0.113.20    	Denied
+
+C. Deliberate insecure rule and remediation
+
+Allow SSH from any IPv4 address
+
+python3 azlocal.py nsg rule nsg-demo --source 0.0.0.0/0 --port 22 --decision allow --priority 200
+
+<img width="2545" height="552" alt="AdobeExpressPhotos_d09e2bc509134299bd12454bc430ef2c_CopyEdited" src="https://github.com/user-attachments/assets/a2a0fc0d-131f-40bc-a2b6-619645f566cc" />
+Purpose: Creates a broad SSH access rule that permits traffic from any IPv4 address.
+
+
+Check policy findings
