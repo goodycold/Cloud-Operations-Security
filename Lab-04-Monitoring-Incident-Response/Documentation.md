@@ -80,7 +80,7 @@ sha256sum evidence/cloud_operations_report.json
 
 <img width="2318" height="99" alt="AdobeExpressPhotos_51a84e98a62b450f9830287ed7ab6923_CopyEdited" src="https://github.com/user-attachments/assets/61de9d78-3b04-4ba9-a77b-cc7484bcf10d" />
 
-
+Risk Register
 
 
 
