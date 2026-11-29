@@ -1,1 +1,66 @@
+Case study: Operational telemetry indicates sustained high resource utilisation while the audit trail includes
+changes to access permissions, storage settings and network rules. The operations team must prioritise
+findings and produce evidence suitable for management review
+
+MACHINE : PARROT THROUGH SSH 
+
+Create CPU monitoring rule
+
+python3 azlocal.py monitor rule high-cpu --threshold 85
+
+<img width="2364" height="575" alt="AdobeExpressPhotos_7d0e19e8877e4057b73b4621ee99ffbe_CopyEdited" src="https://github.com/user-attachments/assets/490b091e-fb3a-4309-9df3-c2fbcb429c07" />
+
+
+Generate monitoring samples
+
+python3 azlocal.py monitor sample
+
+<img width="2542" height="732" alt="AdobeExpressPhotos_ffbb083d57cb4c8295b91310c2040a3d_CopyEdited" src="https://github.com/user-attachments/assets/1025e489-8e07-4219-9cf8-7cbb5a140bfc" />
+
+Check alerts
+
+python3 azlocal.py monitor alerts
+
+
+B. Audit and compliance review
+Review audit logs
+
+python3 azlocal.py monitor logs --limit 25
+
+<img width="2545" height="1257" alt="AdobeExpressPhotos_331983c0b87b4bde920a0632ae9bd5cf_CopyEdited" src="https://github.com/user-attachments/assets/3f06ce63-4782-420a-bae9-e70f5760615c" />
+
+
+<img width="2544" height="1258" alt="AdobeExpressPhotos_6f0e92f82ca3442e8ca5f8df8740ebd9_CopyEdited" src="https://github.com/user-attachments/assets/e553c9e6-4128-4359-a366-c3ca9795a206" />
+
+
+Review security policies
+
+python3 azlocal.py policy
+
+<img width="1754" height="230" alt="AdobeExpressPhotos_6377013a38444f17b219a82e05d04cd4_CopyEdited" src="https://github.com/user-attachments/assets/3e502d10-eb53-417a-9325-b6727f533218" />
+
+Review resource groups
+
+python3 azlocal.py group list
+
+
+<img width="2545" height="330" alt="AdobeExpressPhotos_280f51e9111941dda5050c62908d21b0_CopyEdited" src="https://github.com/user-attachments/assets/1dc28a33-a71c-42ed-a267-221b76853e95" />
+
+python3 azlocal.py nsg list
+
+<img width="1333" height="425" alt="AdobeExpressPhotos_5d4d0a089afe4eada4a9a74053cecba0_CopyEdited" src="https://github.com/user-attachments/assets/dee41f75-b20e-4f7c-aae5-7ea1b3218445" />
+
+
+
+Event sequencing: Shows the order of changes made during the labs, including access permissions, storage settings and network rules.
+
+
+
+Who changed what and why: Identifies the fictional administrator or analyst who made each change and the purpose, such as restricting access, securing storage or removing an exposed SSH rule.
+
+
+
+Log retention: Preserves evidence of these changes for security investigations, accountability and compliance.
+
+
 
