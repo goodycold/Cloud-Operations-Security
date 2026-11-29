@@ -54,4 +54,63 @@ python3 azlocal.py blob list sticdfalab
 
 
 C. Inventory backup and restoration
+Create the backup
+
+python3 azlocal.py backup create known-good
+
+<img width="1893" height="202" alt="AdobeExpressPhotos_3df8bda80fba40f89097a9811d77156d_CopyEdited" src="https://github.com/user-attachments/assets/5813af4a-ff25-4380-b04e-e486716eb695" />
+
+
+Stop the simulated VM
+
+python3 azlocal.py vm stop vm-demo
+
+<img width="1582" height="296" alt="AdobeExpressPhotos_3f208f98860545099f299a86656864ed_CopyEdited" src="https://github.com/user-attachments/assets/b83ff793-d0f9-4369-840b-7fb5fd986e24" />
+
+
+Inspect the VM inventory
+
+python3 azlocal.py vm list
+
+<img width="1634" height="300" alt="AdobeExpressPhotos_746005986bbc4c9d9a5cf0541cb44df0_CopyEdited" src="https://github.com/user-attachments/assets/44386607-6351-4e3f-a366-374c66b5f99e" />
+
+
+Restore the backup
+
+python3 azlocal.py backup restore known-good --confirm
+
+<img width="2408" height="171" alt="AdobeExpressPhotos_3837f888436d45fea4456b987742e180_CopyEdited" src="https://github.com/user-attachments/assets/8f80953b-8d34-49d7-aeba-c7a160b2f3dd" />
+
+
+Verify the restored inventory
+
+python3 azlocal.py vm list
+
+<img width="1528" height="298" alt="AdobeExpressPhotos_ae4849a4c99a4f35a54825729af47a01_CopyEdited" src="https://github.com/user-attachments/assets/0746e513-35ee-472d-8084-890049fedabe" />
+
+Expected observation: the simulated VM returns to the inventory state recorded at backup. The backup JSON
+includes a digest verified before restoration.
+
+
+
+
+Investigation Answers (Brief)
+1. Insecure settings: Public access was enabled and HTTPS-only was disabled. Corrected by disabling public access and enforcing HTTPS.
+
+2. SHA-256 vs Backup: SHA-256 checks data integrity; backups preserve data or configurations for restoration.
+
+3. Backup limitations: The lab restores only simulated VM inventory, not actual disks, operating systems, or cloud resources.
+
+4. RTO and RPO: Test by simulating failures, restoring backups, measuring recovery time (RTO), and measuring data loss (RPO).
+
+
+
+
+
+
+
+
+
+
+
 
