@@ -46,6 +46,44 @@ Inspect simulated policy
 
 python3 azlocal.py policy
 
+<img width="1028" height="290" alt="AdobeExpressPhotos_bd495fcc1106402698d9882511b21f2f_CopyEdited" src="https://github.com/user-attachments/assets/38f17ab9-0f86-49c1-9592-fe76725bd7cb" />
+
+
+
+Unlock the resource group 
+python3 azlocal.py group unlock rg-icdfa-lab
+
+<img width="1467" height="343" alt="AdobeExpressPhotos_58564221bc754af4bd1d2ef0bc2c7b9c_CopyEdited" src="https://github.com/user-attachments/assets/f98e5fcf-9f13-49c9-877d-9cffbde977c2" />
+
+
+Display recent audit logs
+
+python3 azlocal.py monitor logs --limit 12
+
+<img width="2545" height="1353" alt="AdobeExpressPhotos_5100495af78b4484bbb83ce5e4bc546a_CopyEdited" src="https://github.com/user-attachments/assets/f6d49ebb-5cf4-43bf-a6fd-35331fe6e671" />
+
+
+Expected result: Audit records showing relevant events, such as resource group creation, role assignment, lock and unlock operations, and their outcomes, depending on what the simulator records.
+
+
+Investigation Questions
+1. Which principal can create subscription resources, and why?
+The subscription administrator principal can create resources because it has the required higher-level permissions.
+
+2. Why does Reader not permit VM creation?
+Reader provides read-only access and does not grant write or resource-creation permissions.
+
+3. What is the purpose of owner/environment tags and a resource lock?
+Owner and environment tags improve accountability, identification and governance. A resource lock helps prevent accidental modification or deletion.
+
+4. How would a real Azure administrator validate effective role assignments and policy compliance?
+By reviewing role assignments and inherited permissions in Azure IAM, checking Azure Policy compliance, and auditing administrative actions through Azure Activity Log.
+Governance recommendations
+1. Apply least-privilege access and require approved elevation for administrative tasks.
+2. Enforce resource tagging, protect critical resources with locks, and regularly review audit logs.
+
+
+
 
 
 
