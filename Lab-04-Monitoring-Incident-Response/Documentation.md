@@ -4,13 +4,15 @@ findings and produce evidence suitable for management review
 
 MACHINE : PARROT THROUGH SSH 
 
+A. Simulated metrics and alerting
+
 Create CPU monitoring rule
 
 python3 azlocal.py monitor rule high-cpu --threshold 85
 
 <img width="2364" height="575" alt="AdobeExpressPhotos_7d0e19e8877e4057b73b4621ee99ffbe_CopyEdited" src="https://github.com/user-attachments/assets/490b091e-fb3a-4309-9df3-c2fbcb429c07" />
 
-
+ 
 Generate monitoring samples
 
 python3 azlocal.py monitor sample
@@ -61,6 +63,33 @@ Who changed what and why: Identifies the fictional administrator or analyst who 
 
 
 Log retention: Preserves evidence of these changes for security investigations, accountability and compliance.
+
+
+C. Final assurance report
+
+Create a folder to store the final report.
+
+mkdir -p evidence
+python3 azlocal.py report --output evidence/cloud_operations_report.json
+
+<img width="2079" height="216" alt="AdobeExpressPhotos_4349af0893b249d8ba33d770b892a0b2_CopyEdited" src="https://github.com/user-attachments/assets/478b2324-a49f-4292-83b1-6d7e0bd5f9c3" />
+
+Calculate SHA-256 hash
+
+sha256sum evidence/cloud_operations_report.json
+
+<img width="2318" height="99" alt="AdobeExpressPhotos_51a84e98a62b450f9830287ed7ab6923_CopyEdited" src="https://github.com/user-attachments/assets/61de9d78-3b04-4ba9-a77b-cc7484bcf10d" />
+
+
+
+
+
+
+
+
+
+
+
 
 
 
