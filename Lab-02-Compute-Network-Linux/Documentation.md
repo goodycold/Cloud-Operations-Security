@@ -91,4 +91,15 @@ Security observation: The original restricted SSH rule remains in place. The sim
 
 D. Operate a real Linux application
 
+ON UBUNTU SERVER 
+python3 scripts/health_service.py --port 8088
+
+<img width="1577" height="560" alt="AdobeExpressPhotos_5fff9f2fd17d41d1b353984fb51c22ab_CopyEdited" src="https://github.com/user-attachments/assets/3a03ecbe-c13b-4a01-8d2d-116933db4972" />
+
+ON PARROT 
+ssh -L 8088:127.0.0.1:8088 vboxuser@192.168.254.26
+curl http://127.0.0.1:8088/health 
+
+<img width="2545" height="730" alt="AdobeExpressPhotos_41578d704e244129adc37db5ac7dfd71_CopyEdited" src="https://github.com/user-attachments/assets/54e5ae3f-c747-4dc1-aef6-64032064da70" />
+
 
