@@ -1,100 +1,78 @@
-# Cloud-Operations-Security
-Cloud Operations and Security Practical Assessment
+# CCSE-102: Azure Operations & Administration Lab
 
+## Overview
 
-**ICDFA – Cloud Security Engineering Practical Laboratory Assessment**
+This project documents a practical lab environment built as part of the ICDFA CCSE-102 Azure Operations & Administration training. The lab uses a local Linux-based simulator to explore Azure-style operational, administrative and security concepts in a controlled environment.
 
-## Project Overview
+The lab was designed to practise system administration, access control, infrastructure governance, operational monitoring, security validation and troubleshooting using Linux and simulated cloud operations.
 
-This project documents the practical implementation of cloud operations, administration and security exercises as part of the ICDFA CCSE-102 assessment.
+## Lab Architecture
 
-The assessment focuses on cloud resource administration, access control, virtual machine management, network security, Linux system administration, storage protection, backup and recovery, monitoring, security assessment and remediation.
+The lab environment was built using:
 
-## Laboratory Environments
+- **Host OS:** Windows 11
+- **Virtualization:** Oracle VirtualBox
+- **Workstation:** Parrot OS
+- **Server:** Ubuntu Server 24.04 LTS
+- **Connectivity:** SSH and private virtual networking
+- **Simulator:** CCSE-102 Student Lab (local/offline Azure operations simulator)
 
-The practical exercises are conducted across two distinct environments:
+### Architecture
 
-### 1. Azure Administration Simulator
+Windows 11 Host → VirtualBox → Parrot OS Workstation → Ubuntu Server Lab Environment
 
-The ICDFA-provided Azure administration simulator is used to perform simulated cloud administration and security operations, including:
+## Objectives
 
-- Resource group creation, management and tagging.
-- Governance and Role-Based Access Control (RBAC).
-- Virtual machine administration and operational state evaluation.
-- Network security rules and connectivity validation.
-- Storage configuration and data exposure assessment.
-- Monitoring, operational alerts and audit log analysis.
+- Practise Linux server administration.
+- Understand cloud governance and resource management concepts.
+- Explore role-based access control (RBAC), resource tagging and resource locks.
+- Simulate virtual machine and network security group (NSG) operational decisions.
+- Implement and validate storage security and data integrity concepts.
+- Explore backup, restoration and monitoring workflows.
+- Generate and analyse audit logs and operational evidence.
 
-### 2. Linux Administration Environment
+## Lab Exercises
 
-Actual Linux administration activities are performed within the configured Linux laboratory, including:
+The lab exercises cover operational and security concepts including:
 
-- Linux laboratory installation and configuration.
-- HTTP service deployment and connectivity testing.
-- File integrity verification using SHA-256.
-- Backup creation and recovery verification.
-- Linux command-line administration and system monitoring.
+- Governance, resource tagging, access control and resource locks.
+- Virtual machine operations and simulated network security group decisions.
+- HTTP service deployment and health checks.
+- Storage hardening and SHA-256 integrity verification.
+- JSON backup and restoration.
+- Synthetic monitoring, audit logging and policy validation.
 
-**Environment distinction:** Simulated Azure operations are clearly identified and documented separately from activities executed on the actual Linux system. Simulated operations are not presented as deployments on Microsoft's live Azure infrastructure.
-
-## Project Objectives
-
-- Demonstrate cloud resource administration and governance.
-- Configure and validate administrative access permissions.
-- Evaluate virtual machine operational states.
-- Implement and test network security controls.
-- Deploy and verify a functioning Linux HTTP service.
-- Assess storage security and data exposure risks.
-- Perform file integrity verification, backup and recovery.
-- Analyse monitoring alerts and audit logs.
-- Identify security misconfigurations and verify remediation.
-- Prepare a professional Cloud Operations and Administration Security Assessment Report.
-
-## Technical Documentation
-
-The complete practical implementation, commands, screenshots, configurations, test results and findings are documented in:
-
-**[View Complete Project Documentation](Documentation)**
-
-The documentation distinguishes simulated Azure operations from actual Linux administration activities.
-
-## Evidence and Deliverables
-
-The project includes:
-
-- Linux laboratory setup evidence.
-- Simulated Azure administration results.
-- Access control and permission validation.
-- Virtual machine and network security testing.
-- Linux HTTP service verification.
-- Storage security and SHA-256 integrity results.
-- Backup and recovery evidence.
-- Monitoring and audit log analysis.
-- Security risk register containing at least five findings.
-- Security remediation and verification evidence.
-- Final PDF assessment report.
-
-## Tools and Technologies
+## Technologies Used
 
 - Linux
-- Bash
-- ICDFA Azure Administration Simulator
-- HTTP services
+- Ubuntu Server 24.04 LTS
+- Parrot OS
+- Oracle VirtualBox
+- SSH
+- Python
+- HTTP
 - SHA-256
-- Linux system administration utilities
-- Cloud security and monitoring concepts
+- JSON
 
-## Assessment Scope
+## Security and Operational Concepts
 
-**Module:** CCSE-102 – Cloud Operations and Administration  
-**Programme:** ICDFA Cloud Security Engineering  
-**Project Type:** Practical Laboratory Assessment  
-**Maximum Assessment Score:** 100 Marks
+This lab explores practical concepts related to:
+
+- Access control and permissions.
+- Infrastructure governance.
+- Service availability and health checks.
+- Data integrity verification.
+- Backup and recovery.
+- Monitoring and auditing.
+- Operational risk identification.
 
 ## Disclaimer
 
-This is an educational cloud operations and security assessment. Azure resource administration activities are performed using the ICDFA-provided simulator unless explicitly stated otherwise. Linux administration activities are executed and verified within the actual Linux laboratory environment.
+This project uses a local, offline simulator to practise Azure operations and administration concepts. It does not provision, manage or modify actual Microsoft Azure resources.
 
----
+The exercises are intended for educational purposes and practical Linux and cloud operations training.
 
-**Project documentation and technical evidence are maintained as practical exercises are completed.**
+## Learning Outcomes
+
+Through this lab, I gained practical experience with Linux-based lab environments, server connectivity, operational workflows, simulated cloud resource administration, security controls, monitoring, data integrity and troubleshooting.
+
